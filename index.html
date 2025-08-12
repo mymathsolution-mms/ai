@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic Math AI Solver (हिंदी + English)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fefefe;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      color: #4B0082;
+      text-shadow: 2px 2px 2px #ccc;
+    }
+    textarea {
+      width: 90%;
+      max-width: 600px;
+      height: 120px;
+      font-size: 18px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 4px solid #aaa;
+      outline: none;
+      resize: vertical;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: 2px solid #4B0082;
+      border-radius: 25px;
+      background-color: #fff;
+      color: #4B0082;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    button:hover {
+      background-color: #4B0082;
+      color: white;
+      transform: scale(1.05);
+    }
+    #output {
+      margin-top: 20px;
+      width: 90%;
+      max-width: 600px;
+      white-space: pre-wrap;
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px #aaa;
+      color: #333;
+    }
+    .ad-container {
+      margin: 20px auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧮 Magic Math Solver</h1>
+
+  <!-- 🔰 Opening Ad -->
+  <div class="ad-container">
+    <script async="async" data-cfasync="false" src="//pl27315301.profitableratecpm.com/85016857beb924f2527084059fd98f6d/invoke.js"></script>
+    <div id="container-85016857beb924f2527084059fd98f6d"></div>
+  </div>
+
+  <textarea id="question" placeholder="✍️ Enter your math question here in Hindi or English..."></textarea>
+  <button onclick="solveMath()">उत्तर / Answer प्राप्त करें</button>
+
+  <!-- 🔰 Answering Ad -->
+  <div class="ad-container">
+    <script async="async" data-cfasync="false" src="//pl27315301.profitableratecpm.com/85016857beb924f2527084059fd98f6d/invoke.js"></script>
+    <div id="container-85016857beb924f2527084059fd98f6d"></div>
+  </div>
+
+  <div id="output">✌️ यहाँ उत्तर दिखाई देगा... / Answer will appear here...</div>
+
+  <script>
+    async function solveMath() {
+      const input = document.getElementById('question').value.trim();
+      const outputDiv = document.getElementById('output');
+      if (!input) {
+        outputDiv.textContent = "❗ कृपया पहले कोई सवाल लिखें!";
+        return;
+      }
+
+      outputDiv.textContent = "⏳ उत्तर लोड हो रहा है...";
+
+      try {
+        const res = await fetch("https://your-vercel-project-name.vercel.app/api/solver", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: input })
+        });
+
+        const data = await res.json();
+        outputDiv.textContent = data.answer || "❌ उत्तर प्राप्त नहीं हुआ।";
+      } catch (error) {
+        outputDiv.textContent = "⚠️ सर्वर से कनेक्ट करने में समस्या हुई।";
+      }
+    }
+  </script>
+</body>
+</html>
